@@ -94,7 +94,11 @@ export async function glimpseRoutes(app: FastifyInstance, deps: AppDeps) {
           // Only cache complete, successful answers.
           if (chunk.stopReason === 'end_turn' && text.trim()) {
             cache
-              .set(cacheKey, { text, model: chunk.model, createdAt: Date.now() }, config.CACHE_TTL_SECONDS)
+              .set(
+                cacheKey,
+                { text, model: chunk.model, createdAt: Date.now() },
+                config.CACHE_TTL_SECONDS,
+              )
               .catch((err: unknown) => log.warn({ err }, 'cache write failed'));
           }
 

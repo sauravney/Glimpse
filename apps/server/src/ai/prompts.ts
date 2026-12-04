@@ -32,7 +32,10 @@ export function buildUserPrompt(req: ParsedGlimpseRequest): string {
     const { pageTitle, pageHost } = req.context;
     if (pageTitle || pageHost) {
       lines.push(
-        `For context, it was found on ${[pageTitle && `the page "${pageTitle}"`, pageHost && `(${pageHost})`]
+        `For context, it was found on ${[
+          pageTitle && `the page "${pageTitle}"`,
+          pageHost && `(${pageHost})`,
+        ]
           .filter(Boolean)
           .join(' ')}.`,
       );

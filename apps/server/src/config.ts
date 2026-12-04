@@ -32,7 +32,11 @@ const envSchema = z
     AI_EFFORT: z.enum(['low', 'medium', 'high']).default('low'),
     AI_MAX_OUTPUT_TOKENS: z.coerce.number().int().min(256).max(64_000).default(4096),
 
-    CACHE_TTL_SECONDS: z.coerce.number().int().positive().default(7 * 24 * 3600),
+    CACHE_TTL_SECONDS: z.coerce
+      .number()
+      .int()
+      .positive()
+      .default(7 * 24 * 3600),
     RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(20),
     IP_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(60),
     DAILY_MODEL_CALLS_PER_USER: z.coerce.number().int().positive().default(150),

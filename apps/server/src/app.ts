@@ -41,7 +41,9 @@ export async function buildApp(deps: AppDeps, logger: FastifyServerOptions['logg
     trustProxy: deps.config.TRUST_PROXY,
     genReqId: (req) => {
       const incoming = req.headers['x-request-id'];
-      return typeof incoming === 'string' && /^[\w-]{8,64}$/.test(incoming) ? incoming : randomUUID();
+      return typeof incoming === 'string' && /^[\w-]{8,64}$/.test(incoming)
+        ? incoming
+        : randomUUID();
     },
   });
 
@@ -78,7 +80,9 @@ export async function buildApp(deps: AppDeps, logger: FastifyServerOptions['logg
       body = {
         error: {
           code: 'bad_request',
-          message: first ? `${first.path.join('.') || 'body'}: ${first.message}` : 'Invalid request',
+          message: first
+            ? `${first.path.join('.') || 'body'}: ${first.message}`
+            : 'Invalid request',
         },
       };
     } else if (isClientError(error)) {

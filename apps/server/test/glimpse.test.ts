@@ -35,7 +35,10 @@ describe('POST /v1/glimpse', () => {
   it('validates the request body', async () => {
     const ctx = await makeTestApp();
     app = ctx.app;
-    const res = await post(app, ctx.token, { mode: 'explain', input: { kind: 'text', text: '   ' } });
+    const res = await post(app, ctx.token, {
+      mode: 'explain',
+      input: { kind: 'text', text: '   ' },
+    });
     expect(res.statusCode).toBe(400);
     expect(res.json().error.code).toBe('bad_request');
 
@@ -52,10 +55,9 @@ describe('POST /v1/glimpse', () => {
     expect(first.headers['content-type']).toContain('text/event-stream');
     const events = parseSse(first.payload);
     expect(events[0]).toMatchObject({ type: 'meta', cached: false });
-    expect(events.filter((e) => e.type === 'delta').map((e) => e.type === 'delta' && e.text)).toEqual([
-      'Hello ',
-      'world',
-    ]);
+    expect(
+      events.filter((e) => e.type === 'delta').map((e) => e.type === 'delta' && e.text),
+    ).toEqual(['Hello ', 'world']);
     expect(events.at(-1)).toMatchObject({ type: 'done', stopReason: 'end_turn' });
 
     // Whitespace differences still hit the cache.
@@ -82,7 +84,12 @@ describe('POST /v1/glimpse', () => {
     app = ctx.app;
     ctx.provider.script = [
       { type: 'text', text: 'partial' },
-      { type: 'done', stopReason: 'refusal', model: 'fake-model', usage: { inputTokens: 1, outputTokens: 1 } },
+      {
+        type: 'done',
+        stopReason: 'refusal',
+        model: 'fake-model',
+        usage: { inputTokens: 1, outputTokens: 1 },
+      },
     ];
     const res = await post(app, ctx.token, textRequest);
     expect(parseSse(res.payload).at(-1)).toMatchObject({ type: 'error', code: 'refused' });

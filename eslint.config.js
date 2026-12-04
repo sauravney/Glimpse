@@ -18,8 +18,18 @@ export default tseslint.config(
     },
   },
   {
-    files: ['apps/server/**/*.ts', 'packages/**/*.ts', '**/scripts/**/*.{js,mjs}', '*.config.{js,ts}'],
+    files: [
+      'apps/server/**/*.ts',
+      'packages/**/*.ts',
+      '**/scripts/**/*.{js,mjs}',
+      '*.config.{js,ts}',
+    ],
     languageOptions: { globals: globals.node },
+  },
+  {
+    // Build scripts report progress on stdout.
+    files: ['**/scripts/**/*.{js,mjs}'],
+    rules: { 'no-console': 'off' },
   },
   {
     files: ['apps/extension/src/**/*.{ts,tsx}'],

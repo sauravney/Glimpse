@@ -1,10 +1,13 @@
 import type { ContentCommand } from '../lib/messages';
 
-const RESTRICTED = /^(chrome|chrome-extension|edge|about|devtools|view-source):|^https:\/\/chromewebstore\.google\.com|^https:\/\/chrome\.google\.com\/webstore/;
+const RESTRICTED =
+  /^(chrome|chrome-extension|edge|about|devtools|view-source):|^https:\/\/chromewebstore\.google\.com|^https:\/\/chrome\.google\.com\/webstore/;
 
 export class RestrictedPageError extends Error {
   constructor() {
-    super("Glimpse can't run on this page. Browser pages and the Chrome Web Store are off-limits to extensions.");
+    super(
+      "Glimpse can't run on this page. Browser pages and the Chrome Web Store are off-limits to extensions.",
+    );
   }
 }
 

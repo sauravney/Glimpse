@@ -12,7 +12,12 @@ export class FakeProvider implements AiProvider {
   script: ProviderChunk[] | (() => AsyncIterable<ProviderChunk>) = [
     { type: 'text', text: 'Hello ' },
     { type: 'text', text: 'world' },
-    { type: 'done', stopReason: 'end_turn', model: 'fake-model', usage: { inputTokens: 10, outputTokens: 2 } },
+    {
+      type: 'done',
+      stopReason: 'end_turn',
+      model: 'fake-model',
+      usage: { inputTokens: 10, outputTokens: 2 },
+    },
   ];
 
   async *stream(req: ParsedGlimpseRequest): AsyncIterable<ProviderChunk> {

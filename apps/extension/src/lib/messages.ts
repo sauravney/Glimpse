@@ -24,8 +24,7 @@ export type BackgroundRequest =
   | { type: 'glimpse/popup-action'; action: 'snip' | 'explain-selection' };
 
 export type CaptureResponse =
-  | { ok: true; image: { mediaType: 'image/jpeg'; data: string } }
-  | { ok: false; error: string };
+  { ok: true; image: { mediaType: 'image/jpeg'; data: string } } | { ok: false; error: string };
 
 export type PopupActionResponse = { ok: true } | { ok: false; error: string };
 

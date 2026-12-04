@@ -92,6 +92,11 @@ export class MemoryRateLimiter implements RateLimiter {
       return { allowed: true, limit, remaining: limit - live.length, retryAfterMs: 0 };
     }
     this.hits.set(key, live);
-    return { allowed: false, limit, remaining: 0, retryAfterMs: Math.max(0, live[0]! + windowMs - now) };
+    return {
+      allowed: false,
+      limit,
+      remaining: 0,
+      retryAfterMs: Math.max(0, live[0]! + windowMs - now),
+    };
   }
 }

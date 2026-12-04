@@ -62,7 +62,12 @@ describe('buildUserPrompt', () => {
     expect(explain).toContain('Biology 101');
 
     const translate = buildUserPrompt(
-      parse({ mode: 'translate', targetLanguage: 'Hindi', input: { kind: 'text', text: 'Hi' }, context: ctx }),
+      parse({
+        mode: 'translate',
+        targetLanguage: 'Hindi',
+        input: { kind: 'text', text: 'Hi' },
+        context: ctx,
+      }),
     );
     expect(translate).toContain('Hindi');
     expect(translate).not.toContain('Biology 101');
